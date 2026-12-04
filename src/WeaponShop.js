@@ -114,7 +114,7 @@ function makeWeaponBuyButton(x, y, weaponName, cost) {
   button.style("border", "2px solid #4b232b");
 
   button.mousePressed(() => {
-    buyWeapon(weaponName, cost);
+    buyWeapon(weaponName, cost, button, x, y);
   });
 
   return button;

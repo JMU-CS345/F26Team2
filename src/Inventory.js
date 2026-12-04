@@ -2,13 +2,18 @@
 let inventoryWeapons = [];
 let equippedWeapon = "";
 
-function buyWeapon(weaponName, cost) {
+function buyWeapon(weaponName, cost, button, x, y) {
 
   // Check if the player already owns this weapon
   if (inventoryWeapons.includes(weaponName)) {
 
     // Switch to another weapon the player owns
-    equippedWeapon = weaponName;
+    if (equippedWeapon === weaponName) {
+      equippedWeapon = "";
+    } else {
+      equippedWeapon = weaponName;
+    }
+    updateWeaponButtons();
 
   } else {
 
@@ -16,42 +21,68 @@ function buyWeapon(weaponName, cost) {
     if (spendCoins(cost)) {
       inventoryWeapons.push(weaponName);
       equippedWeapon = weaponName;
-    } else {
-      console.log("Not enough coins!");
+      updateWeaponButtons();
+    } else {  
+      if (button) {
+        button.showingError = true;
+
+        button.html("NOT ENOUGH");
+        button.style("font-size", '11px');
+        button.style("color", "white");
+        if (x !== undefined && y !== undefined) {
+          button.position(x, y);
+        }
+        button.style("background-color", "#8b0000");
+
+        setTimeout(() => {
+          button.showingError = false;
+          button.html("BUY");
+          if (x !== undefined && y !== undefined) {
+            button.position(x, y);
+          }
+          button.style("font-size", '13px');
+          button.style("background-color", "#783747");
+          updateWeaponButtons();
+        }, 1000);
+      }
     }
   }
-
-  updateWeaponButtons();
 }
 
 
 function updateWeaponButtons() {
 
   // Sword
-  if (!inventoryWeapons.includes("Sword")) {
-    buyWeaponButton1.html("BUY");
-  } else if (equippedWeapon === "Sword") {
-    buyWeaponButton1.html("UNEQUIP");
-  } else {
-    buyWeaponButton1.html("EQUIP");
+  if (typeof buyWeaponButton1 !== 'undefined' && buyWeaponButton1 && !buyWeaponButton1.showingError) {
+    if (!inventoryWeapons.includes("Sword")) {
+      buyWeaponButton1.html("BUY");
+    } else if (equippedWeapon === "Sword") {
+      buyWeaponButton1.html("UNEQUIP");
+    } else {
+      buyWeaponButton1.html("EQUIP");
+    }
   }
 
   // Dagger
-  if (!inventoryWeapons.includes("Dagger")) {
-    buyWeaponButton2.html("BUY");
-  } else if (equippedWeapon === "Dagger") {
-    buyWeaponButton2.html("UNEQUIP");
-  } else {
-    buyWeaponButton2.html("EQUIP");
+  if (typeof buyWeaponButton2 !== 'undefined' && buyWeaponButton2 && !buyWeaponButton2.showingError) {
+    if (!inventoryWeapons.includes("Dagger")) {
+      buyWeaponButton2.html("BUY");
+    } else if (equippedWeapon === "Dagger") {
+      buyWeaponButton2.html("UNEQUIP");
+    } else {
+      buyWeaponButton2.html("EQUIP");
+    }
   }
 
   // Mace
-  if (!inventoryWeapons.includes("Mace")) {
-    buyWeaponButton3.html("BUY");
-  } else if (equippedWeapon === "Mace") {
-    buyWeaponButton3.html("UNEQUIP");
-  } else {
-    buyWeaponButton3.html("EQUIP");
+  if (typeof buyWeaponButton3 !== 'undefined' && buyWeaponButton3 && !buyWeaponButton3.showingError) {
+    if (!inventoryWeapons.includes("Mace")) {
+      buyWeaponButton3.html("BUY");
+    } else if (equippedWeapon === "Mace") {
+      buyWeaponButton3.html("UNEQUIP");
+    } else {
+      buyWeaponButton3.html("EQUIP");
+    }
   }
 
 }

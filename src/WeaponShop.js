@@ -106,12 +106,28 @@ function makeWeaponBuyButton(x, y, weaponName) {
   let button = createButton("BUY");
 
   button.position(x, y);
+  button.style("z-index", "999");
   button.style("background-color", "#783747");
   button.style("color", "white");
   button.style("border", "2px solid #4b232b");
 
   button.mousePressed(() => {
-    console.log(weaponName + " selected!");
+    if (spendCoins(price)) {
+      button.attribute('disabled', '');
+      button.html("OWNED");
+      button.position(x - 20, y);
+    } else {
+      button.html("NOT ENOUGH");
+      button.style("font-size", "11.5px");
+      button.position(x - 43, y);
+      button.style("background-color", "#8b0000");
+      setTimeout(() => {
+        button.html("BUY");
+        button.position(x, y);
+        button.style("font-size", "13.5px");
+        button.style("background-color", "#783747");
+      }, 1000);
+    }
   });
 
   return button;

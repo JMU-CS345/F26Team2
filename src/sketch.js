@@ -26,6 +26,16 @@ function preload() {
   wall = loadImage("assets/images/wall.png");
   coinIcon = loadImage("assets/images/Coin.png");
 
+  // Dungeon Assets
+  dungeonLayout = loadImage("assets/images/dungeonLayout.png");
+  northOpened = loadImage("assets/images/northOpened.png");
+  northClosed = loadImage("assets/images/northClosed.png");
+  eastOpened = loadImage("assets/images/eastOpened.png");
+  eastClosed = loadImage("assets/images/eastClosed.png");
+  westOpened = loadImage("assets/images/westOpened.png");
+  westClosed = loadImage("assets/images/westClosed.png");
+  chestClosed = loadImage("assets/images/chestClosed.png");
+
   // Shop assets 
   potionBg = loadImage("assets/images/woodd.jpg");
   potionNPC = loadImage("assets/images/PotionShopNPC.png");
@@ -84,6 +94,8 @@ function draw() {
     drawPotions();
   } else if (screen === "weaponshop") {
     drawWeapons();
+  } else if (screen === "dungeon") {
+    drawDungeon();
   } else {
     drawCustom();
   }

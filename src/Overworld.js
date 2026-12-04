@@ -12,8 +12,8 @@ let dungeonEntrance = { x: 600 / 2 - 150 / 2, y: 20, w: 150, h: 40 };
 let overworldWalls = [
   { x: 0,   y: 0,   w: 232, h: 150 },  // left stone wall + grass behind it
   { x: 378, y: 0,   w: 222, h: 150 },  // right stone wall + grass behind it
-  { x: 10,  y: 150, w: 205, h: 175 },  // weapon shop tent
-  { x: 400, y: 150, w: 200, h: 145 },  // potion shop cart
+  { x: 10,  y: 150, w: 205, h: 115 },  // weapon shop tent
+  { x: 400, y: 150, w: 200, h: 90 },  // potion shop cart
   { x: 0,   y: 0,   w: 10,  h: 400 },  // black border: left
   { x: 590, y: 0,   w: 10,  h: 400 },  // black border: right
   { x: 0,   y: 0,   w: 600, h: 10 },   // black border: top

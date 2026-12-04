@@ -1,6 +1,7 @@
 let coins = 100;
 const DEATH_PEN = 0.3;
-const COIN_SCREENS = ["overworld", "potionshop", "weaponshop"];
+const COIN_SCREENS = ["overworld", "dungeon"];
+const COIN_SHOPS = ["potionshop", "weaponshop"];
 
 // when user collects coins 
 function addCoins(n) {
@@ -36,5 +37,20 @@ function drawCoins() {
     textSize(14);
     textAlign(LEFT, TOP);
     text("" + coins, 60, 84);
+    pop();
+}
+
+function drawCoinsShops() {
+    push();
+    imageMode(CORNER);
+    image(coinIcon, 50, 0);
+    pop();
+
+    push();
+    noStroke();
+    fill(255, 215, 0);
+    textSize(17);
+    textAlign(LEFT, CENTER);
+    text("" + coins, 115, 78);
     pop();
 }

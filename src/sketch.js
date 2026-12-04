@@ -133,6 +133,10 @@ function draw() {
     drawCoins();
   }
 
+  if (COIN_SHOPS.includes(screen)) {
+    drawCoinsShops();
+  }
+
   if (screen === "overworld" || screen === "dungeon") {
     drawStatsHUD();
   }

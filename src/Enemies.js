@@ -1,11 +1,14 @@
 let enemyProjectiles = [];
+let lastSpawned = "";
 
 function spawnDungeonRoom() {
     activeEnemies = [];
     enemyProjectiles = [];
     
     let type = ["bat", "eye", "baby_slime", "slime"];
-    let chosen = type[Math.floor(Math.random() * type.length)];
+    let availableTypes = type.filter(t => t !== lastSpawned);
+    let chosen = availableTypes[Math.floor(Math.random() * availableTypes.length)];
+    lastSpawned = chosen;
 
     let offset = [-60, 0, 60];
 
@@ -86,8 +89,8 @@ function collisionEnemy(enemy) {
         enemy.x += cos(angle) * overlap;
         enemy.y += sin(angle) * overlap;
 
-        enemy.x = constrain(enemy.x, 20, width - 20);
-        enemy.y = constrain(enemy.y, 20, height - 20);
+        enemy.x = constrain(enemy.x, 95, 505);
+        enemy.y = constrain(enemy.y, 110, 330);
 
          if ((enemy.type === "slime" || enemy.type === "baby_slime") && millis() - enemy.lastAttack > 1000) {
             takeDamage(enemy.damage);
@@ -188,7 +191,7 @@ function updateProjectiles() {
             continue;
         }
 
-        if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) {
+        if (p.x < 75 || p.x > 525 || p.y < 90 || p.y > 350) {
             enemyProjectiles.splice(i, 1);
         }
     }
@@ -206,25 +209,6 @@ function killed(index) {
 
     activeEnemies.splice(index, 1);
 }
-
-// function attack(enemy) {
-//     push();
-
-//     if (enemy.type == "bat") {
-//         fill("#26162b");
-//     } else if (enemy.type == "eye") {
-//         fill("#8c0303")
-//     }
-
-//     noStroke();
-//     circle(enemy.x, enemy.y, 20);
-//     pop();
-
-//     if (millis() - enemy.lastAttack > 1000) {
-//         takeDamage(enemy.damage);
-//         enemy.lastAttack = millis();
-//     }
-// }
 
 function moveTowardPlayer(enemy, speed) {
     let angle = atan2(dummy.y - enemy.y, dummy.x - enemy.x);

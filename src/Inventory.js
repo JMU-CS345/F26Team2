@@ -53,4 +53,16 @@ function updateWeaponButtons() {
   } else {
     buyWeaponButton3.html("EQUIP");
   }
+
+}
+function drawInventoryBar() {
+  image(inventoryBar, 0, 200, 600, 200);
+
+  if (equippedWeapon === "Sword") {
+    image(swordIcon, 210, 362, 30, 30);
+  } else if (equippedWeapon === "Dagger") {
+    image(daggerIcon, 210, 359, 36, 36);
+  } else if (equippedWeapon === "Mace") {
+    image(maceIcon, 210, 362, 25, 28);
+  }
 }

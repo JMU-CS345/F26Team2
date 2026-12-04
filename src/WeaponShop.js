@@ -5,9 +5,11 @@ let buyWeaponButton2;
 let buyWeaponButton3;
 
 function setupWeapons() {
-  buyWeaponButton1 = makeWeaponBuyButton(270, 123, "Sword", 40);
-  buyWeaponButton2 = makeWeaponBuyButton(270, 186, "Dagger", 20);
-  buyWeaponButton3 = makeWeaponBuyButton(270, 249, "Mace", 50);
+  buyWeaponButton1 = makeWeaponBuyButton(235, 123, "Sword", 40);
+  buyWeaponButton2 = makeWeaponBuyButton(235, 186, "Dagger", 20);
+  buyWeaponButton3 = makeWeaponBuyButton(235, 249, "Mace", 50);
+
+  updateWeaponButtons();
 }
 
 function drawWeapons() {
@@ -24,9 +26,9 @@ function drawWeapons() {
   noStroke();
   textSize(38);
   textStyle(BOLD);
-  textAlign(CENTER, BASELINE);   // title sits on a baseline just above the panel
+  textAlign(CENTER, BASELINE);   
   text("WEAPONS", 435, 122);
-  textAlign(CENTER, CENTER);     // back to what the rest of the shop text uses
+  textAlign(CENTER, CENTER);    
 
   
   fill(245, 217, 142);
@@ -102,31 +104,17 @@ function drawWeapons() {
   text("Daggers and Maces to improve your abilities and prepare for battle!", 110, 353);
 }
 
-function makeWeaponBuyButton(x, y, weaponName, price) {
+function makeWeaponBuyButton(x, y, weaponName, cost) {
   let button = createButton("BUY");
 
   button.position(x, y);
-  button.style("z-index", "999");
+  button.style("width", "85px");
   button.style("background-color", "#783747");
   button.style("color", "white");
   button.style("border", "2px solid #4b232b");
 
   button.mousePressed(() => {
-    if (spendCoins(price)) {
-      // place in users inventory
-      return null;
-    } else {
-      button.html("NOT ENOUGH");
-      button.style("font-size", '11.5px');
-      button.position(x - 30, y + 10);
-      button.style("background-color", "#8b0000");
-      setTimeout(() => {
-        button.html("BUY");
-        button.position(x, y);
-        button.style("font-size", "13.5px");
-        button.style("background-color", "#783747");
-      }, 1000);
-    }
+    buyWeapon(weaponName, cost);
   });
 
   return button;

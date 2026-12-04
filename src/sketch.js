@@ -3,7 +3,7 @@ let chosenClass = "";
 let logo, font, firePic, icePic, mindPic, potionShopPic, playerImg, backDrop;
 let potionBg, weaponBg, potionPlayer, weaponPlayer, potionNPC, weaponNPC;
 let strengthIcon, healIcon, manaIcon;
-let daggerIcon, maceIcon, swordIcon, coinIcon;
+let daggerIcon, maceIcon, swordIcon, coinIcon, inventoryBar;
 let hairImgs = [], toneImgs = [];
 let outfitImgs = { Fire: [], Ice: [], Psychic: [] };
 let particles = [];
@@ -28,6 +28,10 @@ function preload() {
   backDrop = loadImage("assets/images/custom_back_drop.png");
   bg = loadImage("assets/images/bg.png");
   wall = loadImage("assets/images/wall.png");
+
+  coinIcon = loadImage("assets/images/Coin.png");
+  inventoryBar = loadImage("assets/images/inventoryBar.png");
+
   coinIcon = loadImage("assets/images/coinbg.png");
 
   // Dungeon Assets
@@ -40,6 +44,7 @@ function preload() {
   westClosed = loadImage("assets/images/westClosed.png");
   chestClosed = loadImage("assets/images/chestClosed.png");
   chestOpened = loadImage("assets/images/chestOpened.png");
+
 
   // Shop assets 
   potionBg = loadImage("assets/images/woodd.jpg");
@@ -118,6 +123,10 @@ function draw() {
     drawDungeon();
   } else {
     drawCustom();
+  }
+
+  if (screen === "overworld") {
+    drawInventoryBar();
   }
 
   if (COIN_SCREENS.includes(screen)) {

@@ -23,22 +23,28 @@ function buyWeapon(weaponName, cost, button, x, y) {
       equippedWeapon = weaponName;
       updateWeaponButtons();
     } else {  
-      button.showingError = true;
+      if (button) {
+        button.showingError = true;
 
-      button.html("NOT ENOUGH");
-      button.style("font-size", '11px');
-      button.style("color", "white");
-      button.position(x, y);
-      button.style("background-color", "#8b0000");
+        button.html("NOT ENOUGH");
+        button.style("font-size", '11px');
+        button.style("color", "white");
+        if (x !== undefined && y !== undefined) {
+          button.position(x, y);
+        }
+        button.style("background-color", "#8b0000");
 
-      setTimeout(() => {
-        button.showingError = false;
-        button.html("BUY");
-        button.position(x, y);
-        button.style("font-size", '13px');
-        button.style("background-color", "#783747");
-        updateWeaponButtons();
-      }, 1000);
+        setTimeout(() => {
+          button.showingError = false;
+          button.html("BUY");
+          if (x !== undefined && y !== undefined) {
+            button.position(x, y);
+          }
+          button.style("font-size", '13px');
+          button.style("background-color", "#783747");
+          updateWeaponButtons();
+        }, 1000);
+      }
     }
   }
 }
@@ -47,7 +53,7 @@ function buyWeapon(weaponName, cost, button, x, y) {
 function updateWeaponButtons() {
 
   // Sword
-  if (!buyWeaponButton1.showingError) {
+  if (typeof buyWeaponButton1 !== 'undefined' && buyWeaponButton1 && !buyWeaponButton1.showingError) {
     if (!inventoryWeapons.includes("Sword")) {
       buyWeaponButton1.html("BUY");
     } else if (equippedWeapon === "Sword") {
@@ -58,7 +64,7 @@ function updateWeaponButtons() {
   }
 
   // Dagger
-  if (!buyWeaponButton2.showingError) {
+  if (typeof buyWeaponButton2 !== 'undefined' && buyWeaponButton2 && !buyWeaponButton2.showingError) {
     if (!inventoryWeapons.includes("Dagger")) {
       buyWeaponButton2.html("BUY");
     } else if (equippedWeapon === "Dagger") {
@@ -69,7 +75,7 @@ function updateWeaponButtons() {
   }
 
   // Mace
-  if (!buyWeaponButton3.showingError) {
+  if (typeof buyWeaponButton3 !== 'undefined' && buyWeaponButton3 && !buyWeaponButton3.showingError) {
     if (!inventoryWeapons.includes("Mace")) {
       buyWeaponButton3.html("BUY");
     } else if (equippedWeapon === "Mace") {

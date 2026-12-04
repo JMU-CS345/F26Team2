@@ -103,13 +103,12 @@ function makePotionBuyButton(x, y, potionName) {
 
   button.mousePressed(() => {
     if (spendCoins(price)) {
-      button.attribute('disabled', '');
-      button.html("OWNED");
-      button.position(x - 20, y);
+      // place in users inventory
+      return null;
     } else {
       button.html("NOT ENOUGH");
-      button.style("font-size", "11.5px");
-      button.position(x - 43, y);
+      button.style("font-size", '11.5px');
+      button.position(x - 30, y + 10);
       button.style("background-color", "#8b0000");
       setTimeout(() => {
         button.html("BUY");

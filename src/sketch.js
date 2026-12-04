@@ -121,7 +121,7 @@ function draw() {
     drawWeapons();
   } else if (screen === "dungeon") {
     drawDungeon();
-  } else {
+  } else if (screen === "custom") {
     drawCustom();
   }
 

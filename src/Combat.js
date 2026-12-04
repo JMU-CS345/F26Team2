@@ -1,10 +1,7 @@
 let attackTimer = 0;
 let attackDirection = "right";
-let magicParticles = [];
 
 let weaponDamage = 15;
-let magicDamage = 20;
-let magicCost = 10;
 
 function getPlayerX() {
   return dummy.x + playerImg.width * 0.65 / 2;
@@ -15,7 +12,15 @@ function getPlayerY() {
 }
 
 function combatAttack() {
-  if (screen !== "dungeon" || attackTimer > 0) {
+  if (screen !== "dungeon") {
+    return;
+  }
+
+  if (attackTimer > 0) {
+    return;
+  }
+
+  if (equippedWeapon === "") {
     return;
   }
 
@@ -25,56 +30,32 @@ function combatAttack() {
   let playerY = getPlayerY();
 
   if (abs(mouseX - playerX) > abs(mouseY - playerY)) {
-    attackDirection = mouseX > playerX ? "right" : "left";
+    if (mouseX > playerX) {
+      attackDirection = "right";
+    } else {
+      attackDirection = "left";
+    }
   } else {
-    attackDirection = mouseY > playerY ? "down" : "up";
+    if (mouseY > playerY) {
+      attackDirection = "down";
+    } else {
+      attackDirection = "up";
+    }
+  }
+
+  if (equippedWeapon === "Sword") {
+    weaponDamage = 5;
+  } else if (equippedWeapon === "Dagger") {
+    weaponDamage = 3;
+  } else if (equippedWeapon === "Mace") {
+    weaponDamage = 8;
   }
 
   for (let enemy of activeEnemies) {
     let distance = dist(playerX, playerY, enemy.x, enemy.y);
 
     if (distance < 85) {
-      enemy.hp -= weaponDamage;
-    }
-  }
-}
-
-function castMagic() {
-  if (screen !== "dungeon") {
-    return;
-  }
-
-  if (!spendMana(magicCost)) {
-    return;
-  }
-
-  let playerX = getPlayerX();
-  let playerY = getPlayerY();
-
-  let magicColor = color(255, 40, 20);
-
-  if (chosenClass === "Ice") {
-    magicColor = color(40, 130, 255);
-  } else if (chosenClass === "Psychic") {
-    magicColor = color(160, 60, 220);
-  }
-
-  for (let i = 0; i < 12; i++) {
-    magicParticles.push({
-      x: playerX,
-      y: playerY,
-      speedX: random(-2.5, 2.5),
-      speedY: random(-2.5, 2.5),
-      color: magicColor,
-      life: 22
-    });
-  }
-
-  for (let enemy of activeEnemies) {
-    let distance = dist(playerX, playerY, enemy.x, enemy.y);
-
-    if (distance < 130) {
-      enemy.hp -= magicDamage;
+      enemy.hp = enemy.hp - weaponDamage;
     }
   }
 }
@@ -85,56 +66,38 @@ function drawCombatEffects() {
 
   if (attackTimer > 0) {
     drawWeaponAttack(playerX, playerY);
-    attackTimer--;
-  }
-
-  for (let i = magicParticles.length - 1; i >= 0; i--) {
-    let p = magicParticles[i];
-
-    p.x += p.speedX;
-    p.y += p.speedY;
-    p.life--;
-
-    noStroke();
-    fill(p.color);
-    circle(p.x, p.y, 5);
-
-    if (p.life <= 0) {
-      magicParticles.splice(i, 1);
-    }
+    attackTimer = attackTimer - 1;
   }
 }
 
 function drawWeaponAttack(playerX, playerY) {
-  let weapon = swordIcon;
+  let weapon;
 
-  if (chosenWeapon === "Dagger") {
+  if (equippedWeapon === "Sword") {
+    weapon = swordIcon;
+  } else if (equippedWeapon === "Dagger") {
     weapon = daggerIcon;
-  } else if (chosenWeapon === "Mace") {
+  } else if (equippedWeapon === "Mace") {
     weapon = maceIcon;
+  } else {
+    return;
   }
 
   let progress = (12 - attackTimer) / 12;
+  let angle = -0.8 + progress * 1.2;
 
-  let weaponX = 0;
-  let weaponY = 0;
-
-  if (attackDirection === "right") {
-    weaponX = 30;
-    weaponY = -15 + progress * 30;
-  } else if (attackDirection === "left") {
-    weaponX = -30;
-    weaponY = 15 - progress * 30;
+  if (attackDirection === "left") {
+    angle = PI + 0.8 - progress * 1.2;
   } else if (attackDirection === "down") {
-    weaponX = 15 - progress * 30;
-    weaponY = 30;
-  } else {
-    weaponX = -15 + progress * 30;
-    weaponY = -30;
+    angle = 0.8 + progress * 1.2;
+  } else if (attackDirection === "up") {
+    angle = -0.8 - progress * 1.2;
   }
 
   push();
+  translate(playerX, playerY);
+  rotate(angle);
   imageMode(CENTER);
-  image(weapon, playerX + weaponX, playerY + weaponY, 40, 40);
+  image(weapon, 32, 0, 48, 48);
   pop();
 }

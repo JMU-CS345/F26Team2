@@ -133,8 +133,16 @@ function keyPressed() {
   if (screen === "overworld" && (key === "e" || key === "E")) {
     let shop = nearbyShop();
     if (shop) goTo(shop);
+  } else if (screen === "dungeon" && (key === "e" || key === "E")) {
+    castMagic();
   } else if (keyCode === ESCAPE && (screen === "potionshop" || screen === "weaponshop")) {
     goTo("overworld");
+  }
+}
+
+function mousePressed() {
+  if (screen === "dungeon") {
+    combatAttack();
   }
 }
 

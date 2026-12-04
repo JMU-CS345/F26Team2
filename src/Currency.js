@@ -25,16 +25,16 @@ function loseCoinsWhenKilled() {
 // coins they have
 function drawCoins() {
     push();
-    noStroke();
-    fill(255, 215, 0);
-    textSize(20);
-    textAlign(LEFT, TOP);
-    text("" + coins, 65, 34);
+    translate(6, 20);
+    scale(0.85);
+    image(coinIcon, 0, 5);
     pop();
 
     push();
-    translate(20, 20);
-    scale(0.75);
-    image(coinIcon, 0, 0);
+    noStroke();
+    fill(255, 215, 0);
+    textSize(14);
+    textAlign(LEFT, TOP);
+    text("" + coins, 60, 84);
     pop();
 }

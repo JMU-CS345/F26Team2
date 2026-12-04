@@ -8,6 +8,10 @@ let hairImgs = [], toneImgs = [];
 let outfitImgs = { Fire: [], Ice: [], Psychic: [] };
 let particles = [];
 let colors = ['#de0000', '#800080', '#83f0ff'];
+let enemyImage = {};
+let activeEnemies = [];
+let healthBarImg, manaBarImg;
+let babySlimeImg, slimeImg, batImg, eyeImg;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -24,7 +28,7 @@ function preload() {
   backDrop = loadImage("assets/images/custom_back_drop.png");
   bg = loadImage("assets/images/bg.png");
   wall = loadImage("assets/images/wall.png");
-  coinIcon = loadImage("assets/images/Coin.png");
+  coinIcon = loadImage("assets/images/coinbg.png");
 
   // Dungeon Assets
   dungeonLayout = loadImage("assets/images/dungeonLayout.png");
@@ -50,6 +54,7 @@ function preload() {
   maceIcon = loadImage("assets/images/MaceIcon.png");
   swordIcon = loadImage("assets/images/SwordIcon.png");
 
+  // character selection
   for (let i = 1; i <= 3; i++) {
     hairImgs.push(loadImage("assets/character/Hair" + i + ".png"));
     toneImgs.push(loadImage("assets/character/Tone" + i + ".png"));
@@ -57,7 +62,21 @@ function preload() {
     for (let m of ["Fire", "Ice","Psychic"]) {
       outfitImgs[m].push(loadImage("assets/character/" + m + "Outfit" + i + ".png"));
     }
-  } 
+  }
+
+  // dungeon 
+  manaBarImg = loadImage("assets/dungeon/manaBar.png");
+  healthBarImg = loadImage("assets/dungeon/healthBar.png");
+  babySlimeImg = loadImage("assets/dungeon/babySlime.png");
+  batImg = loadImage("assets/dungeon/bat.png");
+  slimeImg = loadImage("assets/dungeon/bigSlime.png");
+  eyeImg = loadImage("assets/dungeon/eye.png");
+
+  // connection 
+  enemyImage["bat"] = batImg;
+  enemyImage["slime"] = slimeImg;
+  enemyImage["baby_slime"] = babySlimeImg;
+  enemyImage["eye"] = eyeImg;
 }
 
 function setup() {
@@ -102,6 +121,10 @@ function draw() {
 
   if (COIN_SCREENS.includes(screen)) {
     drawCoins();
+  }
+
+  if (screen === "overworld" || screen === "dungeon") {
+    drawStatsHUD();
   }
 }
 

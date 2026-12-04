@@ -22,25 +22,50 @@ let chestCorners = [
     { x: FLOOR.right - CHEST_BUFFER - CHEST_SIZE, y: FLOOR.bottom - CHEST_BUFFER - CHEST_SIZE }  // bottom-right
 ];
 let chestPos = null;
+let chestClaimed = false;
+
+function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
 
 function newRoom() {
-    currentDoor = random(directions);
-    chestPos = random(chestCorners);
+    currentDoor = null;
+    chestPos = pickRandom(chestCorners);
+    chestClaimed = false;
+    spawnDungeonRoom();
 }
 
 function drawChest() {
     if (chestPos) {
-        image(chestClosed, chestPos.x, chestPos.y, CHEST_SIZE, CHEST_SIZE);
+        if (activeEnemies.length === 0) {
+            image(chestOpened, chestPos.x, chestPos.y, CHEST_SIZE, CHEST_SIZE);
+        } else {
+            image(chestClosed, chestPos.x, chestPos.y, CHEST_SIZE, CHEST_SIZE);
+        }
+    }
+}
+
+function updateDoorLock() {
+    if (activeEnemies.length === 0) {
+        if (currentDoor === null) {
+            currentDoor = pickRandom(directions);
+        }
+        if (!chestClaimed) {
+            addCoins(10); 
+            chestClaimed = true;
+        }
     }
 }
 
 function drawDungeon() {
-    if (currentDoor == null) {
+    if (chestPos == null) {
         newRoom();
     }
     background(dungeonLayout);
+    updateDoorLock();
     drawRoom();
     drawChest();
+    updateAll();
 
     moveInDungeon();
     checkDoorCollision();
@@ -203,6 +228,12 @@ function drawRoom() {
             image(westOpened, width / 2, height / 2);
             image(northClosed, width / 2, height / 2);
             image(eastClosed, width / 2, height / 2);
+            break;
+        default:
+            // Locked state: all 3 doors closed while enemies are alive
+            image(northClosed, width / 2, height / 2);
+            image(eastClosed, width / 2, height / 2);
+            image(westClosed, width / 2, height / 2);
             break;
     }
     pop();

@@ -39,6 +39,7 @@ function preload() {
   westOpened = loadImage("assets/images/westOpened.png");
   westClosed = loadImage("assets/images/westClosed.png");
   chestClosed = loadImage("assets/images/chestClosed.png");
+  chestOpened = loadImage("assets/images/chestOpened.png");
 
   // Shop assets 
   potionBg = loadImage("assets/images/woodd.jpg");

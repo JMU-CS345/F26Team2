@@ -5,9 +5,9 @@ let buyPotionButton3;
 
 function setupPotions() {
   
-  buyPotionButton1 = makePotionBuyButton(425, 115, "Heal Potion");
-  buyPotionButton2 = makePotionBuyButton(425, 178, "Mana Potion");
-  buyPotionButton3 = makePotionBuyButton(425, 241, "Strength Potion");
+  buyPotionButton1 = makePotionBuyButton(425, 115, "Heal Potion", 15);
+  buyPotionButton2 = makePotionBuyButton(425, 178, "Mana Potion", 35);
+  buyPotionButton3 = makePotionBuyButton(425, 241, "Strength Potion", 25);
 }
 
 function drawPotions() {
@@ -92,7 +92,7 @@ function drawPotions() {
   text("and Strength potions to improve your abilities and prepare for battle!", 110, 333);
 }
 
-function makePotionBuyButton(x, y, potionName) {
+function makePotionBuyButton(x, y, potionName, price) {
   let button = createButton("BUY");
 
   button.position(x, y);

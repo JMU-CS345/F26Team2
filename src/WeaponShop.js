@@ -5,9 +5,9 @@ let buyWeaponButton2;
 let buyWeaponButton3;
 
 function setupWeapons() {
-  buyWeaponButton1 = makeWeaponBuyButton(270, 123, "Sword");
-  buyWeaponButton2 = makeWeaponBuyButton(270, 186, "Dagger");
-  buyWeaponButton3 = makeWeaponBuyButton(270, 249, "Mace");
+  buyWeaponButton1 = makeWeaponBuyButton(270, 123, "Sword", 40);
+  buyWeaponButton2 = makeWeaponBuyButton(270, 186, "Dagger", 20);
+  buyWeaponButton3 = makeWeaponBuyButton(270, 249, "Mace", 50);
 }
 
 function drawWeapons() {
@@ -102,7 +102,7 @@ function drawWeapons() {
   text("Daggers and Maces to improve your abilities and prepare for battle!", 110, 353);
 }
 
-function makeWeaponBuyButton(x, y, weaponName) {
+function makeWeaponBuyButton(x, y, weaponName, price) {
   let button = createButton("BUY");
 
   button.position(x, y);

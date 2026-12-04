@@ -12,7 +12,7 @@ function drawPlayer(x, y) {
     }
     pop();
 }
-
+`   `
 // Super simple placeholder player for the overworld: a circle moved with WASD / arrow keys.
 let dummy = { x: 260, y: 300, r: 10, speed: 2 };
 

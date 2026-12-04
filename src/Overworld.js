@@ -1,6 +1,26 @@
 // Overworld screen. Called from draw() in sketch.js.
 // (Canvas is created once in sketch.js: createCanvas(600, 400))
 
+// Invisible trigger at the top-middle of the overworld (top-left corner + size).
+// Uses literal numbers because p5's `width` doesn't exist yet when this file loads.
+let dungeonEntrance = { x: 600 / 2 - 150 / 2, y: 20, w: 150, h: 40 };
+
+// Solid areas the player can't enter (same system as the dungeon walls; press C to
+// see them as red outlines). Eyeballed from the drawn overworld (600x400).
+// Unlike the dungeon, the player's whole visible body collides here (bodyBox),
+// so no part of the sprite can overlap a building.
+let overworldWalls = [
+  { x: 0,   y: 0,   w: 232, h: 150 },  // left stone wall + grass behind it
+  { x: 378, y: 0,   w: 222, h: 150 },  // right stone wall + grass behind it
+  { x: 10,  y: 150, w: 205, h: 175 },  // weapon shop tent
+  { x: 400, y: 150, w: 200, h: 145 },  // potion shop cart
+  { x: 0,   y: 0,   w: 10,  h: 400 },  // black border: left
+  { x: 590, y: 0,   w: 10,  h: 400 },  // black border: right
+  { x: 0,   y: 0,   w: 600, h: 10 },   // black border: top
+  { x: 0,   y: 390, w: 600, h: 10 }    // black border: bottom
+];
+
+
 function drawOverworld() {
   const sx = 750, sy = 0, sw = 450, sh = 345;   // wall region in wall.png
   const s = 0.5;                                // scale
@@ -32,8 +52,14 @@ function drawOverworld() {
   image(potionShopPic, 479, 205, potionShopPic.width * 0.6, potionShopPic.height * 0.6);
   pop();
 
-  moveDummy();
+  moveWithCollision(overworldWalls, bodyBox);
   drawDummy();
+
+  if (showHitboxes) {
+    drawHitboxes(overworldWalls, [], bodyBox);
+  }
+
+  enterDungeon();
 
   if (nearbyShop()) {
     push();
@@ -68,4 +94,16 @@ function nearbyShop() {
     if (dist(dummy.x, dummy.y, cx, cy) < reach) return s.name;
   }
   return null;
+}
+
+// Called every frame from drawOverworld(), after the player moves.
+function enterDungeon() {
+  if (overlaps(playerBox(), dungeonEntrance)) {
+    // Spawn at the south opening of the first dungeon room.
+    let p = playerBox();
+    dummy.x = 600 / 2 - p.w / 2;
+    dummy.y = 400 - 30 - p.h;
+    currentDoor = null;   // pick a fresh room on entry
+    goTo("dungeon");
+  }
 }

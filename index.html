@@ -10,6 +10,8 @@
     </main>
     <script src="src/Player.js"></script>
     <script src="src/Currency.js"></script>
+    <script src="src/Stats.js"></script>
+    <script src="src/Enemies.js"></script>
     <script src="src/sketch.js"></script>
     <script src="src/MageSelectionScreen.js"></script>
     <script src="src/CustomizationScreen.js"></script>
@@ -17,6 +19,7 @@
     <script src="src/Overworld.js"></script>
     <script src="src/PotionShop.js"></script>
     <script src="src/WeaponShop.js"></script>
+    <script src="src/Dungeon.js"></script>
     <script>
       // DEBUG: press "O" to jump straight to the overworld.
       window.addEventListener("keydown", function (e) {
@@ -24,6 +27,10 @@
           goTo("overworld");
         } else if (e.key === "p" || e.key === "P") {
           goTo("potionshop");
+        } else if (e.key === "f" || e.key === "F") {
+          goTo("dungeon");
+        } else if (e.key === "c" || e.key === "C") {
+          showHitboxes = !showHitboxes;   // DEBUG: toggle dungeon wall outlines
         }
       })
     </script>

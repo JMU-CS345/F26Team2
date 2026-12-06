@@ -1,6 +1,12 @@
-
 let inventoryWeapons = [];
 let equippedWeapon = "";
+
+let healPotions = 0;
+let manaPotions = 0;
+let strengthPotions = 0;
+
+let maxPotions = 5;
+let potionOrder = [];
 
 function buyWeapon(weaponName, cost, button, x, y) {
 
@@ -86,9 +92,12 @@ function updateWeaponButtons() {
   }
 
 }
+
+
 function drawInventoryBar() {
   image(inventoryBar, 0, 200, 600, 200);
 
+  // First slot: Equipped weapon
   if (equippedWeapon === "Sword") {
     image(swordIcon, 210, 362, 30, 30);
   } else if (equippedWeapon === "Dagger") {
@@ -96,4 +105,42 @@ function drawInventoryBar() {
   } else if (equippedWeapon === "Mace") {
     image(maceIcon, 210, 362, 25, 28);
   }
+
+  // Potion slots
+  for (let i = 0; i < potionOrder.length; i++) {
+    let potionName = potionOrder[i];
+    let x = 250 + i * 40;
+    let amount = 0;
+
+    if (potionName === "Heal Potion") {
+      amount = healPotions;
+    } else if (potionName === "Mana Potion") {
+      amount = manaPotions;
+    } else if (potionName === "Strength Potion") {
+      amount = strengthPotions;
+    }
+
+    if (amount === 0) {
+      continue;
+    }
+
+    if (potionName === "Heal Potion") {
+      image(healIcon, x, 364, 35, 35);
+    } else if (potionName === "Mana Potion") {
+      image(manaIcon, x, 364, 35, 35);
+    } else if (potionName === "Strength Potion") {
+      image(strengthIcon, x, 364, 35, 35);
+    }
+
+    if (amount > 1) {
+      push();
+      noStroke();
+      fill(255);
+      textSize(11);
+      textAlign(CENTER, CENTER);
+      text("x" + amount, x + 32, 385);
+      pop();
+    }
+  }
 }
+

@@ -125,7 +125,7 @@ function draw() {
     drawCustom();
   }
 
-  if (screen === "overworld") {
+  if (screen === "overworld" || screen === "dungeon") {
     drawInventoryBar();
   }
 
@@ -146,8 +146,9 @@ function keyPressed() {
   if (screen === "overworld" && (key === "e" || key === "E")) {
     let shop = nearbyShop();
     if (shop) goTo(shop);
-  } else if (screen === "dungeon" && (key === "e" || key === "E")) {
-    castMagic();
+  } else if (screen === "dungeon" && key >= "2" && key <= "4") {
+    let index = Number(key) - 2;
+    usePotionAtPosition(index);
   } else if (keyCode === ESCAPE && (screen === "potionshop" || screen === "weaponshop")) {
     goTo("overworld");
   }

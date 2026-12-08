@@ -55,11 +55,6 @@ function updateEnemy(enemy, index) {
         }
     }
 
-    push();
-    imageMode(CENTER);
-    image(enemyImage[enemy.type], enemy.x, enemy.y + hopY, 40, 40);
-    pop();
-
     collisionEnemy(enemy);
 
     if (enemy.type === "slime") {
@@ -71,6 +66,14 @@ function updateEnemy(enemy, index) {
     } else {
         aggroBabySlime(enemy);
     }
+
+    enemy.x = constrain(enemy.x, 95, 505);
+    enemy.y = constrain(enemy.y, 110, 330);
+
+    push();
+    imageMode(CENTER);
+    image(enemyImage[enemy.type], enemy.x, enemy.y + hopY, 40, 40);
+    pop();
 
     if (enemy.hp <= 0) {
         killed(index);
@@ -121,7 +124,7 @@ function aggroSlime(enemy) {
 
 function aggroBabySlime(enemy) {
     let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
-    if (d < 150) {
+    if (d < 180) {
         moveTowardPlayer(enemy, 0.8);
     }
 }
@@ -136,7 +139,7 @@ function aggroBat(enemy) {
 
 function aggroEye(enemy) {
     let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
-    if (d < 150) {
+    if (d < 180) {
         moveTowardPlayer(enemy, 1.3);
         shootProjectile(enemy, "#8c0303", 3.0);
     }

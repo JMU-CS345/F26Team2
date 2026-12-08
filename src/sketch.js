@@ -121,6 +121,7 @@ function draw() {
     drawWeapons();
   } else if (screen === "dungeon") {
     drawDungeon();
+    updateSpellProjectile();
   } else if (screen === "custom") {
     drawCustom();
   }
@@ -147,7 +148,7 @@ function keyPressed() {
     let shop = nearbyShop();
     if (shop) goTo(shop);
   } else if (screen === "dungeon" && (key === "e" || key === "E")) {
-    castMagic();
+    spellProjectile();
   } else if (keyCode === ESCAPE && (screen === "potionshop" || screen === "weaponshop")) {
     goTo("overworld");
   }

@@ -29,7 +29,7 @@ function spawnEnemy(type, x, y) {
 
     activeEnemies.push({
         type : type,
-        x : x, 
+        x : x,  
         y : y, 
         hp: stats[type].hp,
         damage: stats[type].damage,
@@ -78,12 +78,14 @@ function updateEnemy(enemy, index) {
 }
 
 function collisionEnemy(enemy) {
+    let px = dummy.x + (playerImg.width * 0.65) / 2;
+    let py = dummy.y + (playerImg.height * 0.65) / 2;
     // user cant walkthrough enemies...
     let minDist = 32;
-    let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
+    let d = dist(enemy.x, enemy.y, px, py);
 
     if (d < minDist && d > 0) {
-        let angle = atan2(enemy.y - dummy.y, enemy.x - dummy.x);
+        let angle = atan2(enemy.y - py, enemy.x - px);
         let overlap = minDist - d;
 
         enemy.x += cos(angle) * overlap;
@@ -111,51 +113,39 @@ function collisionEnemy(enemy) {
 }
 
 function aggroSlime(enemy) {
-    let radius = 200;
-    let speed = 1;
-
     let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
-    if (d < radius) {
-        moveTowardPlayer(enemy, speed);
+    if (d < 200) {
+        moveTowardPlayer(enemy, 1);
     }
 }
 
 function aggroBabySlime(enemy) {
-    let radius = 150;
-    let speed = 0.8;
-
     let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
-    if (d < radius) {
-        moveTowardPlayer(enemy, speed);
+    if (d < 150) {
+        moveTowardPlayer(enemy, 0.8);
     }
 }
 
 function aggroBat(enemy) {
-    let radius = 180;
-    let speed = 1.6;
-
     let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
-    if (d < radius) {
-        moveTowardPlayer(enemy, speed);
+    if (d < 180) {
+        moveTowardPlayer(enemy, 1.6);
         shootProjectile(enemy, "#26162b", 3.5);
     }
 }
 
 function aggroEye(enemy) {
-    let radius = 150;
-    let speed = 1.3;
-
     let d = dist(enemy.x, enemy.y, dummy.x, dummy.y);
-    if (d < radius) {
-        moveTowardPlayer(enemy, speed);
+    if (d < 150) {
+        moveTowardPlayer(enemy, 1.3);
         shootProjectile(enemy, "#8c0303", 3.0);
     }
 }
 
 function shootProjectile(enemy, hex, speed) {
     if (millis() - enemy.lastAttack > 1200) {
-        let targetX = dummy.x + 16;
-        let targetY = dummy.y + 22;
+        let targetX = dummy.x + (playerImg.width * 0.65) / 2;
+        let targetY = dummy.y + (playerImg.height * 0.65) / 2;
 
         let angle = atan2(targetY - enemy.y, targetX - enemy.x);
         enemyProjectiles.push({
@@ -171,13 +161,13 @@ function shootProjectile(enemy, hex, speed) {
 }
 
 function updateProjectiles() {
-    let targetX = dummy.x + 16;
-    let targetY = dummy.y + 22;
+    let targetX = dummy.x + (playerImg.width * 0.65) / 2;
+    let targetY = dummy.y + (playerImg.height * 0.65) / 2;
 
     for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
         let p = enemyProjectiles[i];
         p.x += p.vx;
-        p.y +=p.vy;
+        p.y += p.vy;
 
         push();
         noStroke();
@@ -185,7 +175,7 @@ function updateProjectiles() {
         circle(p.x, p.y, 12);
         pop();
 
-        if (dist(p.x, p.y, targetX, targetY) < 18) {
+        if (dist(p.x, p.y, targetX, targetY) < 22) {
             takeDamage(p.damage);
             enemyProjectiles.splice(i, 1);
             continue;
@@ -211,7 +201,7 @@ function killed(index) {
 }
 
 function moveTowardPlayer(enemy, speed) {
-    let angle = atan2(dummy.y - enemy.y, dummy.x - enemy.x);
+    let angle = atan2((dummy.y + (playerImg.height * 0.65) / 2) - enemy.y, (dummy.x + (playerImg.width * 0.65) / 2) - enemy.x);
     enemy.x += cos(angle) * speed;
     enemy.y += sin(angle) * speed;
 }

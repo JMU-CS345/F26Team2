@@ -30,9 +30,9 @@ We want to have the player go through the dungeons and fight the mini boss using
 
 **Known absences or reduced availability this sprint:** None
 
-**Points committed this sprint:** 36 (we estimated in hours and counted 1 hour as 1 point)
+**Points committed this sprint:** 30
 
-**Why this commitment is realistic:** 36 points is below last sprint's velocity of 43 and above our average of 23.33. It is realistic because we are expanding upon existing systems already in the game and creating minor features that take advantage of existing components.
+**Why this commitment is realistic:** 30 points is below last sprint's velocity of 43 and above our average of 23.33. It is realistic because we are expanding upon existing systems already in the game and creating minor features that take advantage of existing components.
 
 ---
 
@@ -50,7 +50,7 @@ We want to have the player go through the dungeons and fight the mini boss using
 |  #53    | As a user, I should be able to see my sword and potions in my inventory while I play the game | 7 hours | Rithanya | [ ] |
 |  #55    | As a user, I want to see a decorated title screen and have instructions on how to play a game before I start the game | 5 hours | Emily and Evan | [ ] |
 
-**Total points:** 36
+**Total points:** 30
 
 **Notes:** We took stories in priority order and did not skip any higher-priority items. Stories #54 and #55 are shared between two owners.
 
@@ -63,7 +63,7 @@ We want to have the player go through the dungeons and fight the mini boss using
 ### Issue #11: Fighting the Mini Boss
 
 - [ ] Implement so that the mini boss should be defeated before the player is able to leave the dungeon
-- [ ] Should be able to fight in the 1st and 2nd dungeons
+- [ ] Should be able to fight after a single dungeon loop
 - [ ] Should have more health and damage
 
 ### Issue #41: Character Movement Visuals and Animation
@@ -113,13 +113,13 @@ We want to have the player go through the dungeons and fight the mini boss using
 
 | Member | Stories owned | Points |
 |--------|---------------|--------|
-|    Emily    |      #41 Character Movement Visuals and Animation #54 Death Screen #55 Drawing Start Screen         |   7     |
-|    Ashley    |      #54 Death Screen #51 Spell Attacks         |   6.5     |
-|    Rithanya    |    #52 Potions Bought From The Shop #53 Inventory          |   17     |
-|    Evan    |      #11 Fighting the Mini Boss #55 Drawing Start Screen         |   5.5     |
+|    Emily    |      #41 Character Movement Visuals and Animation #54 Death Screen #55 Drawing Start Screen         |   9     |
+|    Ashley    |      #54 Death Screen #51 Spell Attacks         |   9     |
+|    Rithanya    |    #52 Potions Bought From The Shop #53 Inventory          |   10     |
+|    Evan    |      #11 Fighting the Mini Boss #55 Drawing Start Screen         |   9     |
 
 *If the work is not balanced, explain why:*
-Emily is handling most of the art which is why she has 3 instead of 2 issues like the rest of us. But we are helping her implement her art into the game so the work evens out in the end.
+Rithanya has the most points (10) because the potions and inventory stories (#52 and #53) depend on each other and are easiest for one person to build as a single system. Emily also has three stories because she is doing most of the art. Evan and Ashley have lighter loads, and they will help with integration, testing and reviewing PRs to balance the work.
 
 ---
 

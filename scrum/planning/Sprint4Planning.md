@@ -42,15 +42,15 @@ We want to have the player go through the dungeons and fight the mini boss using
 
 | Issue # | User story                          | Estimate        | Owner         | Ready? |
 |---------|-------------------------------------|-----------------|---------------|--------|
-|  #11    |     As a gamer, I want to fight a mini boss at the end of the first two dungeons, so that I can progress through the game.                 |     3 hours     |   Evan    | [ ]    |
-|  #41    |     As a user, I want to be able to visually see my character move around the dungeon, interact with enemies, chests, and doors, and attack enemies      |     4 hours    |   Emily      | [ ]    |
-|  #54    |     As a user, when I die, I want to see a screen that displays that I died and allows me to restart or quit game                 |       1 hour          |        Emily and Ashley       | [ ]    |
-|  #51    |     As a user, I want to be able to use my mana to use my spell attacks against enemies in a dungeon.                           |     6 hours | Ashley | [ ] |
-|  #52    | As a user, I want to be able to buy potions, see them in my inventory, and use them while I'm in the dungeon | 10 hours | Rithanya | [ ] |
-|  #53    | As a user, I should be able to see my sword and potions in my inventory while I play the game | 7 hours | Rithanya | [ ] |
-|  #55    | As a user, I want to see a decorated title screen and have instructions on how to play a game before I start the game | 5 hours | Emily and Evan | [ ] |
+|  #11    |     As a gamer, I want to fight a mini boss at the end of the first two dungeons, so that I can progress through the game.                 |     6 points, 3 hours     |   Evan    | [ ]    |
+|  #41    |     As a user, I want to be able to visually see my character move around the dungeon, interact with enemies, chests, and doors, and attack enemies      |     5 points, 4 hours    |   Emily      | [ ]    |
+|  #54    |     As a user, when I die, I want to see a screen that displays that I died and allows me to restart or quit game                 |       1 point, 1 hour          |        Emily and Ashley       | [ ]    |
+|  #51    |     As a user, I want to be able to use my mana to use my spell attacks against enemies in a dungeon.                           |     8 points, 6 hours | Ashley | [ ] |
+|  #52    | As a user, I want to be able to buy potions, see them in my inventory, and use them while I'm in the dungeon | 8 points, 10 hours | Rithanya | [ ] |
+|  #53    | As a user, I should be able to see my sword and potions in my inventory while I play the game | 6 points, 7 hours | Rithanya | [ ] |
+|  #55    | As a user, I want to see a decorated title screen and have instructions on how to play a game before I start the game | 3 points, 5 hours | Emily and Evan | [ ] |
 
-**Total points:** 30
+**Total points:** 37
 
 **Notes:** We took stories in priority order and did not skip any higher-priority items. Stories #54 and #55 are shared between two owners.
 
@@ -115,11 +115,11 @@ We want to have the player go through the dungeons and fight the mini boss using
 |--------|---------------|--------|
 |    Emily    |      #41 Character Movement Visuals and Animation #54 Death Screen #55 Drawing Start Screen         |   9     |
 |    Ashley    |      #54 Death Screen #51 Spell Attacks         |   9     |
-|    Rithanya    |    #52 Potions Bought From The Shop #53 Inventory          |   10     |
+|    Rithanya    |    #52 Potions Bought From The Shop #53 Inventory          |   14     |
 |    Evan    |      #11 Fighting the Mini Boss #55 Drawing Start Screen         |   9     |
 
 *If the work is not balanced, explain why:*
-Rithanya has the most points (10) because the potions and inventory stories (#52 and #53) depend on each other and are easiest for one person to build as a single system. Emily also has three stories because she is doing most of the art. Evan and Ashley have lighter loads, and they will help with integration, testing and reviewing PRs to balance the work.
+Rithanya has the most points (14) because the potions and inventory stories (#52 and #53) depend on each other and are easiest for one person to build as a single system. Emily also has three stories because she is doing most of the art. Evan and Ashley have lighter loads, and they will help with integration, testing and reviewing PRs to balance the work.
 
 ---
 

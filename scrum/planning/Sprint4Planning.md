@@ -114,7 +114,7 @@ We want to have the player go through the dungeons and fight the mini boss using
 | Member | Stories owned | Points |
 |--------|---------------|--------|
 |    Emily    |      #41 Character Movement Visuals and Animation #54 Death Screen #55 Drawing Start Screen         |   9     |
-|    Ashley    |      #54 Death Screen #51 Spell Attacks         |   9     |
+|    Ashley    |      #54 Death Screen #51 Spell Attacks         |   9     |t
 |    Rithanya    |    #52 Potions Bought From The Shop #53 Inventory          |   14     |
 |    Evan    |      #11 Fighting the Mini Boss #55 Drawing Start Screen         |   9     |
 

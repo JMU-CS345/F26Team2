@@ -12,6 +12,7 @@ let enemyImage = {};
 let activeEnemies = [];
 let healthBarImg, manaBarImg;
 let babySlimeImg, slimeImg, batImg, eyeImg;
+let deathImg;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -83,6 +84,9 @@ function preload() {
   enemyImage["slime"] = slimeImg;
   enemyImage["baby_slime"] = babySlimeImg;
   enemyImage["eye"] = eyeImg;
+
+  // death screen 
+  deathImg = loadImage("assets/images/deathScreen.png");
 }
 
 function setup() {
@@ -99,6 +103,7 @@ function setup() {
   setupCustom();
   setupPotions();
   setupWeapons();
+  setupDeath();
   goTo("start");
 }
 
@@ -124,6 +129,8 @@ function draw() {
     updateSpellProjectile();
   } else if (screen === "custom") {
     drawCustom();
+  } else if (screen === "death") {
+    drawDeath();
   }
 
   if (screen === "overworld") {
@@ -167,6 +174,7 @@ function goTo(name) {
   hideCustom();
   hidePotions();
   hideWeapons();
+  hideDeath();
 
   if (name === "start") {
     showStart();
@@ -183,6 +191,8 @@ function goTo(name) {
     if (savedPlayer && player) {
       Object.assign(player, JSON.parse(savedPlayer));
     }
+  } else if (name === "death") {
+    showDeath();
   }
 }
 

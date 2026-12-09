@@ -2,14 +2,14 @@ let strengthBonus = 0;
 let strengthEndTime = 0;
 
 function useHealPotion() {
-    if (healPotions > 0) {
+    if (healPotions > 0 && playerStats.hp <=90) {
         heal(20);
         healPotions--;
     }
 }
 
 function useManaPotion() {
-    if (manaPotions > 0) {
+    if (manaPotions > 0 && playerStats.mana <= 40) {
         restoreMana(10);
         manaPotions--;
     }

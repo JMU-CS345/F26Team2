@@ -112,8 +112,4 @@ function savePlayerData(data) {
     const jsonString = JSON.stringify(data);
 
     sessionStorage.setItem("Player_Appearance", jsonString);
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 5c24e9acbc120384a9ae20c81270e97eb857f64a

@@ -12,6 +12,7 @@ let enemyImage = {};
 let activeEnemies = [];
 let healthBarImg, manaBarImg;
 let babySlimeImg, slimeImg, batImg, eyeImg;
+let walkSheetImg;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -83,6 +84,9 @@ function preload() {
   enemyImage["slime"] = slimeImg;
   enemyImage["baby_slime"] = babySlimeImg;
   enemyImage["eye"] = eyeImg;
+
+  // walking
+  walkSheetImg = loadImage("assets/character/frontWalkSpritesheet.png");
 }
 
 function setup() {
@@ -99,6 +103,7 @@ function setup() {
   setupCustom();
   setupPotions();
   setupWeapons();
+  setupDeath();
   goTo("start");
 }
 
@@ -121,8 +126,11 @@ function draw() {
     drawWeapons();
   } else if (screen === "dungeon") {
     drawDungeon();
+    updateSpellProjectile();
   } else if (screen === "custom") {
     drawCustom();
+  } else if (screen === "death") {
+    drawDeath();
   }
 
   if (screen === "overworld" || screen === "dungeon") {
@@ -149,6 +157,8 @@ function keyPressed() {
   } else if (screen === "dungeon" && key >= "2" && key <= "4") {
     let index = Number(key) - 2;
     usePotionAtPosition(index);
+  } else if (screen === "dungeon" && (key === "e" || key === "E")) {
+    spellProjectile();
   } else if (keyCode === ESCAPE && (screen === "potionshop" || screen === "weaponshop")) {
     goTo("overworld");
   }
@@ -167,6 +177,7 @@ function goTo(name) {
   hideCustom();
   hidePotions();
   hideWeapons();
+  hideDeath();
 
   if (name === "start") {
     showStart();
@@ -183,6 +194,8 @@ function goTo(name) {
     if (savedPlayer && player) {
       Object.assign(player, JSON.parse(savedPlayer));
     }
+  } else if (name === "death") {
+    showDeath();
   }
 }
 

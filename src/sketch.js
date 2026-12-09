@@ -12,6 +12,7 @@ let enemyImage = {};
 let activeEnemies = [];
 let healthBarImg, manaBarImg;
 let babySlimeImg, slimeImg, batImg, eyeImg;
+let walkSheetImg;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -83,6 +84,9 @@ function preload() {
   enemyImage["slime"] = slimeImg;
   enemyImage["baby_slime"] = babySlimeImg;
   enemyImage["eye"] = eyeImg;
+
+  // walking
+  walkSheetImg = loadImage("assets/character/frontWalkSpritesheet.png");
 }
 
 function setup() {

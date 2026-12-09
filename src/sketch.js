@@ -103,6 +103,7 @@ function setup() {
   setupCustom();
   setupPotions();
   setupWeapons();
+  setupDeath();
   goTo("start");
 }
 
@@ -125,8 +126,11 @@ function draw() {
     drawWeapons();
   } else if (screen === "dungeon") {
     drawDungeon();
+    updateSpellProjectile();
   } else if (screen === "custom") {
     drawCustom();
+  } else if (screen === "death") {
+    drawDeath();
   }
 
   if (screen === "overworld") {
@@ -151,7 +155,7 @@ function keyPressed() {
     let shop = nearbyShop();
     if (shop) goTo(shop);
   } else if (screen === "dungeon" && (key === "e" || key === "E")) {
-    castMagic();
+    spellProjectile();
   } else if (keyCode === ESCAPE && (screen === "potionshop" || screen === "weaponshop")) {
     goTo("overworld");
   }
@@ -170,6 +174,7 @@ function goTo(name) {
   hideCustom();
   hidePotions();
   hideWeapons();
+  hideDeath();
 
   if (name === "start") {
     showStart();
@@ -186,6 +191,8 @@ function goTo(name) {
     if (savedPlayer && player) {
       Object.assign(player, JSON.parse(savedPlayer));
     }
+  } else if (name === "death") {
+    showDeath();
   }
 }
 

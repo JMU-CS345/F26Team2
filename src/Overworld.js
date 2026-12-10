@@ -5,6 +5,7 @@
 // Uses literal numbers because p5's `width` doesn't exist yet when this file loads.
 let dungeonEntrance = { x: 600 / 2 - 150 / 2, y: 20, w: 150, h: 40 };
 
+
 // Solid areas the player can't enter (same system as the dungeon walls; press C to
 // see them as red outlines). Eyeballed from the drawn overworld (600x400).
 // Unlike the dungeon, the player's whole visible body collides here (bodyBox),
@@ -100,6 +101,7 @@ function nearbyShop() {
 function enterDungeon() {
   if (overlaps(playerBox(), dungeonEntrance)) {
     // Spawn at the south opening of the first dungeon room.
+
     let p = playerBox();
     dummy.x = 600 / 2 - p.w / 2;
     dummy.y = 400 - 30 - p.h;
@@ -107,3 +109,5 @@ function enterDungeon() {
     goTo("dungeon");
   }
 }
+
+

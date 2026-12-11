@@ -28,16 +28,26 @@ function pickRandom(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
 }
 
+// Which room of the current dungeon run we're in (1, 2, 3, then the boss on 4).
+// Reset to 0 in killedBoss() so the next run starts over.
+let roomNumber = 0;
+const BOSS_ROOM_NUMBER = 4;
+
 function newRoom() {
+    roomNumber++;
     currentDoor = null;
     chestPos = pickRandom(chestCorners);
     chestClaimed = false;
-    spawnDungeonRoom();
+    if (roomNumber === BOSS_ROOM_NUMBER) {
+        spawnBossRoom();
+    } else {
+        spawnDungeonRoom();
+    }
 }
 
 function drawChest() {
     if (chestPos) {
-        if (activeEnemies.length === 0) {
+        if (activeEnemies.length === 0 && activeBosses.length === 0) {
             image(chestOpened, chestPos.x, chestPos.y, CHEST_SIZE, CHEST_SIZE);
         } else {
             image(chestClosed, chestPos.x, chestPos.y, CHEST_SIZE, CHEST_SIZE);
@@ -46,7 +56,7 @@ function drawChest() {
 }
 
 function updateDoorLock() {
-    if (activeEnemies.length === 0) {
+    if (activeEnemies.length === 0 && activeBosses.length === 0) {
         if (currentDoor === null) {
             currentDoor = pickRandom(directions);
         }
@@ -66,6 +76,7 @@ function drawDungeon() {
     drawRoom();
     drawChest();
     updateAll();
+    updateAllBosses();
 
     moveInDungeon();
     checkDoorCollision();

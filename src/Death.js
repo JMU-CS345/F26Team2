@@ -24,19 +24,17 @@ function setupDeath() {
     continueBtn = createDeathButton("CONTINUE", 95, 185, "#420101");
     continueBtn.mousePressed(() => {
         player.hp = player.maxHp;
-        player.mana = player.mana;
+        player.mana = player.maxMana;
         loseCoinsWhenKilled();
-        hideDeath();
-        screen = "overworld";
+        goTo("overworld");
     })
     // quit button
     quitBtn = createDeathButton("QUIT", 385, 185, "#bfbfbf");
     quitBtn.mousePressed(() => {
         player.hp = player.maxHp;
-        player.mana = player.mana;
+        player.mana = player.maxMana;
         loseCoinsWhenKilled();
-        hideDeath();
-        screen = "start";
+        goTo("start");
     })
 
     hideDeath();

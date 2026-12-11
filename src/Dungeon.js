@@ -28,8 +28,6 @@ function pickRandom(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// Which room of the current dungeon run we're in (1, 2, 3, then the boss on 4).
-// Reset to 0 in killedBoss() so the next run starts over.
 let roomNumber = 0;
 const BOSS_ROOM_NUMBER = 4;
 

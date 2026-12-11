@@ -189,6 +189,8 @@ function goTo(name) {
 
   if (name === "start") {
     showStart();
+  } else if (name === "credits") {
+    showCredits();
   } else if (name === "class") {
     showClass();
   } else if (name === "custom") {
@@ -204,8 +206,6 @@ function goTo(name) {
     }
   } else if (name === "death") {
     showDeath();
-  } else if (name === "credits") {
-    showCredits();
   }
 }
 

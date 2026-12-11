@@ -19,6 +19,24 @@ function setupStart() {
 
   playBtn.mousePressed(() => goTo("class"));
   creditsBtn.mousePressed(() => goTo("credits"));
+
+  setStartMode("menu");
+}
+
+function setStartMode(mode) {
+  startMode = mode;
+
+  if (mode === "credits") {
+    if (playBtn) playBtn.hide();
+    if (creditsBtn) creditsBtn.hide();
+    if (backBtn) backBtn.show();
+    if (typeof returnBtn !== "undefined" && returnBtn) returnBtn.show();
+  } else {
+    if (backBtn) backBtn.hide();
+    if (typeof returnBtn !== "undefined" && returnBtn) returnBtn.hide();
+    if (playBtn) playBtn.show();
+    if (creditsBtn) creditsBtn.show();
+  }
 }
 
 function drawStart() {
@@ -30,5 +48,9 @@ function drawStart() {
   pop();
 }
 
-function showStart() { playBtn.show(); creditsBtn.show(); }
-function hideStart() { playBtn.hide(); creditsBtn.hide(); }
+function showStart() { setStartMode("menu"); }
+function hideStart() {
+  if (playBtn) playBtn.hide();
+  if (creditsBtn) creditsBtn.hide();
+  if (backBtn) backBtn.hide();
+}

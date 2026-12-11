@@ -31,9 +31,10 @@ function makeCreditBtn(label, x, y) {
 }
 
 function showCredits() {
-    returnBtn.show();
+    startMode = "credits";
+    if (returnBtn) returnBtn.show();
 }
 
 function hideCredits() {
-    returnBtn.hide();
+    if (returnBtn) returnBtn.hide();
 }

@@ -6,7 +6,7 @@ let bossActive = false;
 function spawnBossRoom() {
     bossActive = true;
     bossProjectiles = [];
-    lastEnemySpawn = millis();   // first slime comes 20s after the boss appears
+    lastEnemySpawn = millis();
 
     spawnBoss(width / 2, height / 2);
 }
@@ -134,7 +134,6 @@ function updateBossProjectiles() {
 }
 
 function killedBoss(index) {
-    // remove enemy from screen
     let deadEnemy = activeBosses[index];
 
     addCoins(20);

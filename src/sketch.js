@@ -13,6 +13,7 @@ let activeEnemies = [];
 let healthBarImg, manaBarImg;
 let babySlimeImg, slimeImg, batImg, eyeImg;
 let walkSheetImg;
+let deathImg;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -85,6 +86,9 @@ function preload() {
   enemyImage["baby_slime"] = babySlimeImg;
   enemyImage["eye"] = eyeImg;
 
+  // death screen
+  deathImg = loadImage("assets/images/deathScreen.png");
+
   // walking
   walkSheetImg = loadImage("assets/character/frontWalkSpritesheet.png");
 }
@@ -98,6 +102,7 @@ function setup() {
     particles.push(new Particle());
   }
 
+  setupCredits();
   setupStart();
   setupClass();
   setupCustom();
@@ -131,6 +136,8 @@ function draw() {
     drawCustom();
   } else if (screen === "death") {
     drawDeath();
+  } else if (screen === "credits") {
+    drawCredits();
   }
 
   if (screen === "overworld") {
@@ -175,6 +182,7 @@ function goTo(name) {
   hidePotions();
   hideWeapons();
   hideDeath();
+  hideCredits();
 
   if (name === "start") {
     showStart();
@@ -193,6 +201,8 @@ function goTo(name) {
     }
   } else if (name === "death") {
     showDeath();
+  } else if (name === "credits") {
+    showCredits();
   }
 }
 

@@ -178,6 +178,7 @@ function mousePressed() {
 }
 
 function goTo(name) {
+  let perviousScreen = screen;
   screen = name;
   hideStart();
   hideClass();
@@ -204,6 +205,12 @@ function goTo(name) {
     if (savedPlayer && player) {
       Object.assign(player, JSON.parse(savedPlayer));
     }
+
+    if (perviousScreen === "custom" || perviousScreen === "death") {
+      dummy.x = 260;
+      dummy.y = 300;
+    }
+    
   } else if (name === "death") {
     showDeath();
   }

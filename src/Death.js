@@ -6,7 +6,7 @@ function drawDeath() {
     fill(255);
     noStroke();
     textSize(40);
-    text("YOU DIED", 304, 70);
+    text("YOU DIED", 205, 70);
 }
 
 function createDeathButton(text, x, y, hex) {

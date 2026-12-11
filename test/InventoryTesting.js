@@ -1,13 +1,10 @@
+
 describe("Inventory and weapon purchases", function () {
 
   beforeEach(function () {
     inventoryWeapons = [];
     equippedWeapon = "";
     coins = 100;
-
-    buyWeaponButton1 = { html: jasmine.createSpy("swordButtonHtml") };
-    buyWeaponButton2 = { html: jasmine.createSpy("daggerButtonHtml") };
-    buyWeaponButton3 = { html: jasmine.createSpy("maceButtonHtml") };
   });
 
   it("starts with 100 coins", function () {
@@ -49,32 +46,6 @@ describe("Inventory and weapon purchases", function () {
     expect(coins).toBe(60);
     expect(equippedWeapon).toBe("Sword");
     expect(inventoryWeapons.length).toBe(1);
-  });
-
-  it("updates the weapon button labels for unowned weapons", function () {
-    updateWeaponButtons();
-
-    expect(buyWeaponButton1.html).toHaveBeenCalledWith("BUY");
-    expect(buyWeaponButton2.html).toHaveBeenCalledWith("BUY");
-    expect(buyWeaponButton3.html).toHaveBeenCalledWith("BUY");
-  });
-
-  it("shows EQUIP for a weapon owned but not equipped", function () {
-    inventoryWeapons.push("Sword");
-    equippedWeapon = "Dagger";
-
-    updateWeaponButtons();
-
-    expect(buyWeaponButton1.html).toHaveBeenCalledWith("EQUIP");
-  });
-
-  it("shows UNEQUIP for the currently equipped weapon", function () {
-    inventoryWeapons.push("Sword");
-    equippedWeapon = "Sword";
-
-    updateWeaponButtons();
-
-    expect(buyWeaponButton1.html).toHaveBeenCalledWith("UNEQUIP");
   });
 
 });

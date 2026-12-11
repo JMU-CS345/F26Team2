@@ -148,7 +148,7 @@ describe("Overworld key presses", function () {
 
 describe("goTo shop screens", function () {
   beforeEach(() => {
-    ["hideStart", "hideClass", "hideCustom", "hidePotions", "hideWeapons",
+    ["hideStart", "hideClass", "hideCustom", "hidePotions", "hideWeapons", "hideDeath", 
      "showStart", "showClass", "showCustom", "showPotions", "showWeapons"]
       .forEach(name => spyOn(window, name));
   });
@@ -181,6 +181,7 @@ describe("dummy player movement", function () {
   beforeEach(() => {
     dummy.x = 300;
     dummy.y = 200;
+    dummy.speed = dummy.speed || 5;
     window.keyIsDown = () => false;
   });
 

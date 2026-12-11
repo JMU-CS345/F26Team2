@@ -1,7 +1,7 @@
 describe("goTo", () => {
   beforeEach(() => {
-    ["hideStart", "hideClass", "hideCustom", "hidePotions", "hideWeapons",
-     "showStart", "showClass", "showCustom"]
+    ["hideStart", "hideClass", "hideCustom", "hidePotions", "hideWeapons", "hideDeath",
+     "showStart", "showClass", "showCustom", "showDeath"]
       .forEach(name => spyOn(window, name));
   });
 
@@ -24,6 +24,13 @@ describe("goTo", () => {
     expect(screen).toBe("custom");
     expect(showCustom).toHaveBeenCalled();
   });
+
+  it("goes to death screen", () => {
+    goTo("death");
+    expect(screen).toBe("death");
+    expect(showDeath).toHaveBeenCalled();
+  })
+
 });
 
 describe("start screen", () => {

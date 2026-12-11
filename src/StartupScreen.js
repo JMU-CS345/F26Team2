@@ -16,41 +16,41 @@ function makeStartBtn(label, y) {
 function setupStart() {
   playBtn = makeStartBtn("Play", height * 0.55);
   creditsBtn = makeStartBtn("Credits", height * 0.55 + 65);
-  backBtn = makeStartBtn("Back", height * 0.8);
 
   playBtn.mousePressed(() => goTo("class"));
   creditsBtn.mousePressed(() => goTo("credits"));
-  backBtn.mousePressed(() => goTo("menu"));
+
+  setStartMode("menu");
+}
+
+function setStartMode(mode) {
+  startMode = mode;
+
+  if (mode === "credits") {
+    if (playBtn) playBtn.hide();
+    if (creditsBtn) creditsBtn.hide();
+    if (backBtn) backBtn.show();
+    if (typeof returnBtn !== "undefined" && returnBtn) returnBtn.show();
+  } else {
+    if (backBtn) backBtn.hide();
+    if (typeof returnBtn !== "undefined" && returnBtn) returnBtn.hide();
+    if (playBtn) playBtn.show();
+    if (creditsBtn) creditsBtn.show();
+  }
 }
 
 function drawStart() {
   push();   // keep imageMode(CENTER) from leaking into other screens
   imageMode(CENTER);
-  if (startMode === "menu") {
-    let w = 480;
-    let h = w * logo.height / logo.width;
-    image(logo, width / 2, h / 2 + 5, w, h);
-  } else {
-    drawCredits();
-  }
+  let w = 480;
+  let h = w * logo.height / logo.width;
+  image(logo, width / 2, h / 2 + 5, w, h);
   pop();
 }
 
-function drawCredits() {
-  fill(255);
-  textSize(40);
-  text("Credits", width / 2, height * 0.2);
-  textSize(24);
-  text("Names go here", width / 2, height * 0.4);
-}
-
-function setStartMode(mode) {
-  startMode = mode;
-  hideStart();
-
-  if (mode === "menu") { playBtn.show(); creditsBtn.show(); }
-  else backBtn.show();
-}
-
 function showStart() { setStartMode("menu"); }
-function hideStart() { playBtn.hide(); creditsBtn.hide(); backBtn.hide(); }
+function hideStart() {
+  if (playBtn) playBtn.hide();
+  if (creditsBtn) creditsBtn.hide();
+  if (backBtn) backBtn.hide();
+}

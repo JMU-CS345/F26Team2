@@ -51,6 +51,12 @@ function combatAttack() {
     weaponDamage = 8;
   }
 
+  if (millis() >= strengthEndTime) {
+    strengthBonus = 0;
+  }
+  weaponDamage = weaponDamage + strengthBonus;
+
+
   for (let enemy of activeEnemies) {
     let distance = dist(playerX, playerY, enemy.x, enemy.y);
 

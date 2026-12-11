@@ -12,6 +12,8 @@ let enemyImage = {};
 let activeEnemies = [];
 let healthBarImg, manaBarImg;
 let babySlimeImg, slimeImg, batImg, eyeImg, bossImage;
+let walkSheetImg;
+let deathImg;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -84,6 +86,12 @@ function preload() {
   enemyImage["slime"] = slimeImg;
   enemyImage["baby_slime"] = babySlimeImg;
   enemyImage["eye"] = eyeImg;
+
+  // death screen
+  deathImg = loadImage("assets/images/deathScreen.png");
+
+  // walking
+  walkSheetImg = loadImage("assets/character/frontWalkSpritesheet.png");
 }
 
 function setup() {
@@ -95,11 +103,13 @@ function setup() {
     particles.push(new Particle());
   }
 
+  setupCredits();
   setupStart();
   setupClass();
   setupCustom();
   setupPotions();
   setupWeapons();
+  setupDeath();
   goTo("start");
 }
 
@@ -122,11 +132,16 @@ function draw() {
     drawWeapons();
   } else if (screen === "dungeon") {
     drawDungeon();
+    updateSpellProjectile();
   } else if (screen === "custom") {
     drawCustom();
+  } else if (screen === "death") {
+    drawDeath();
+  } else if (screen === "credits") {
+    drawCredits();
   }
 
-  if (screen === "overworld") {
+  if (screen === "overworld" || screen === "dungeon") {
     drawInventoryBar();
   }
 
@@ -147,8 +162,11 @@ function keyPressed() {
   if (screen === "overworld" && (key === "e" || key === "E")) {
     let shop = nearbyShop();
     if (shop) goTo(shop);
+  } else if (screen === "dungeon" && key >= "2" && key <= "4") {
+    let index = Number(key) - 2;
+    usePotionAtPosition(index);
   } else if (screen === "dungeon" && (key === "e" || key === "E")) {
-    castMagic();
+    spellProjectile();
   } else if (keyCode === ESCAPE && (screen === "potionshop" || screen === "weaponshop")) {
     goTo("overworld");
   }
@@ -161,15 +179,20 @@ function mousePressed() {
 }
 
 function goTo(name) {
+  let perviousScreen = screen;
   screen = name;
   hideStart();
   hideClass();
   hideCustom();
   hidePotions();
   hideWeapons();
+  hideDeath();
+  hideCredits();
 
   if (name === "start") {
     showStart();
+  } else if (name === "credits") {
+    showCredits();
   } else if (name === "class") {
     showClass();
   } else if (name === "custom") {
@@ -183,6 +206,14 @@ function goTo(name) {
     if (savedPlayer && player) {
       Object.assign(player, JSON.parse(savedPlayer));
     }
+
+    if (perviousScreen === "custom" || perviousScreen === "death") {
+      dummy.x = 260;
+      dummy.y = 300;
+    }
+    
+  } else if (name === "death") {
+    showDeath();
   }
 }
 

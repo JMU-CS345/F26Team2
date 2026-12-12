@@ -64,6 +64,14 @@ function combatAttack() {
       enemy.hp = enemy.hp - weaponDamage;
     }
   }
+
+  for (let boss of activeBosses) {
+    let distance = dist(playerX, playerY, boss.x, boss.y);
+
+    if (distance < 85) {
+      boss.hp = boss.hp - weaponDamage;
+    }
+  }
 }
 
 function drawCombatEffects() {

@@ -127,27 +127,17 @@ function makePotionBuyButton(x, y, potionName, price) {
     }
     else if (spendCoins(price)) {
 
-      if (potionName === "Heal Potion") {
-        if (healPotions === 0) {
-          potionOrder.push("Heal Potion");
-        }
+      if (!potionOrder.includes(potionName)) {
+        potionOrder.push(potionName);
+      }
 
+      if (potionName == "Heal Potion") {
         healPotions++;
         healOwnedText.html("OWNED: " + healPotions);
-      }
-      else if (potionName === "Mana Potion") {
-        if (manaPotions === 0) {
-          potionOrder.push("Mana Potion");
-        }
-
+      } else if (potionName == "Mana Potion") {
         manaPotions++;
         manaOwnedText.html("OWNED: " + manaPotions);
-      }
-      else if (potionName === "Strength Potion") {
-        if (strengthPotions === 0) {
-          potionOrder.push("Strength Potion");
-        }
-
+      } else if (potionName == "Strength Potion") {
         strengthPotions++;
         strengthOwnedText.html("OWNED: " + strengthPotions);
       }

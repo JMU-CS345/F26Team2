@@ -105,7 +105,7 @@ function enterDungeon() {
     let p = playerBox();
     dummy.x = 600 / 2 - p.w / 2;
     dummy.y = 400 - 30 - p.h;
-    currentDoor = null;   // pick a fresh room on entry
+    newRoom();
     goTo("dungeon");
   }
 }

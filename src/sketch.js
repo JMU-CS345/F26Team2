@@ -181,6 +181,10 @@ function mousePressed() {
 function goTo(name) {
   let perviousScreen = screen;
   screen = name;
+  if (typeof textAlign === "function") {
+    textAlign(CENTER, CENTER);
+  }
+
   hideStart();
   hideClass();
   hideCustom();
@@ -191,6 +195,10 @@ function goTo(name) {
 
   if (name === "start") {
     showStart();
+    if (typeof dummy !== "undefined") {
+      dummy.x = 260;
+      dummy.y = 300;
+    }
   } else if (name === "credits") {
     showCredits();
   } else if (name === "class") {
@@ -254,4 +262,3 @@ class Particle {
     if (this.y > height) this.y = 0;
   }
 }
-

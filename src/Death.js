@@ -3,10 +3,13 @@ let continueBtn, quitBtn;
 function drawDeath() {
     background(deathImg);
 
+    push();
     fill(255);
     noStroke();
+    textAlign(CENTER, CENTER);
     textSize(40);
-    text("YOU DIED", 205, 70);
+    text("YOU DIED", width / 2, 70);
+    pop();
 }
 
 function createDeathButton(text, x, y, hex) {
@@ -26,6 +29,9 @@ function setupDeath() {
         player.hp = player.maxHp;
         player.mana = player.maxMana;
         loseCoinsWhenKilled();
+        chestPos = null;
+        currentDoor = null; 
+        activeEnemies = [];
         goTo("overworld");
     })
     // quit button
@@ -34,6 +40,9 @@ function setupDeath() {
         player.hp = player.maxHp;
         player.mana = player.maxMana;
         loseCoinsWhenKilled();
+        chestPos = null;
+        currentDoor = null; 
+        activeEnemies = [];
         goTo("start");
     })
 

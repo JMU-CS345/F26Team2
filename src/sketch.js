@@ -181,7 +181,9 @@ function mousePressed() {
 function goTo(name) {
   let perviousScreen = screen;
   screen = name;
-  textAlign(CENTER, CENTER);
+  if (typeof textAlign === "function") {
+    textAlign(CENTER, CENTER);
+  }
 
   hideStart();
   hideClass();
@@ -193,8 +195,10 @@ function goTo(name) {
 
   if (name === "start") {
     showStart();
-    dummy.x = 260;
-    dummy.y = 300;
+    if (typeof dummy !== "undefined") {
+      dummy.x = 260;
+      dummy.y = 300;
+    }
   } else if (name === "credits") {
     showCredits();
   } else if (name === "class") {

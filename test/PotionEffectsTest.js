@@ -12,6 +12,10 @@ describe("testing potions", function() {
         strengthEndTime = 0;
     });
 
+    // adding this so that .html won't crash in jasmine (testing) (hopeful)
+    healOwnedText = { html: function() {} };
+    manaOwnedText = { html: function() {} };
+    strengthOwnedText = { html: function() {} };
 
     it("heal potion should increase health", function() {
         playerStats.hp = 70;

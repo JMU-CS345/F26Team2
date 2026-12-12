@@ -14,6 +14,7 @@ let healthBarImg, manaBarImg;
 let babySlimeImg, slimeImg, batImg, eyeImg;
 let walkSheetImg;
 let deathImg;
+let gameIntroVid;
 
 function preload() {
   logo = loadImage("assets/images/logo.png");
@@ -61,6 +62,10 @@ function preload() {
   daggerIcon = loadImage("assets/images/DaggerIcon.png");
   maceIcon = loadImage("assets/images/MaceIcon.png");
   swordIcon = loadImage("assets/images/SwordIcon.png");
+
+  // Instruction assets
+  gameIntroVid = createVideo("assets/videos/GameIntro.mp4");
+  gameIntroVid.hide();
 
   // character selection
   for (let i = 1; i <= 3; i++) {
@@ -138,6 +143,8 @@ function draw() {
     drawDeath();
   } else if (screen === "credits") {
     drawCredits();
+  } else if (screen === "gameintro") {
+    drawInstructions();
   }
 
   if (screen === "overworld" || screen === "dungeon") {
@@ -200,6 +207,8 @@ function goTo(name) {
     showPotions();
   } else if (name === "weaponshop") {
     showWeapons();
+  } else if (name === "gameintro") {
+    startVideo();
   } else if (name === "overworld") {
     const savedPlayer = sessionStorage.getItem("Player_Appearance");
     if (savedPlayer && player) {

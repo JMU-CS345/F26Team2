@@ -83,7 +83,7 @@ function setupCustom()  {
     play.style('background-color', '#000000');
 
     play.mousePressed(() => {
-        screen = "overworld";
+        goTo("gameintro");
         play.hide();
         hideCustom();
     })

@@ -30,7 +30,10 @@ function setupDeath() {
         player.mana = player.maxMana;
         loseCoinsWhenKilled();
         chestPos = null;
-        currentDoor = null; 
+        currentDoor = null;
+        activeBosses = [];
+        roomNumber = 0;
+        bossActive = false;
         activeEnemies = [];
         goTo("overworld");
     })
@@ -39,9 +42,12 @@ function setupDeath() {
     quitBtn.mousePressed(() => {
         player.hp = player.maxHp;
         player.mana = player.maxMana;
-        loseCoinsWhenKilled();
+        coins = 100;
         chestPos = null;
-        currentDoor = null; 
+        currentDoor = null;
+        activeBosses = [];
+        roomNumber = 0;
+        bossActive = false;
         activeEnemies = [];
         goTo("start");
     })

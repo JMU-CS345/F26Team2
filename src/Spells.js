@@ -73,6 +73,16 @@ function updateSpellProjectile() {
             }
         }
 
+        for (let k = activeBosses.length - 1; k >= 0; k--) {
+            let boss = activeBosses[k];
+            
+            if (dist(p.x, p.y, boss.x, boss.y) < 60) {
+                boss.hp -= p.damage;
+                hitEnemy = true;
+                break;
+            }
+        }
+
         if (hitEnemy|| p.x < 75 || p.x > 525 || p.y < 90 || p.y > 350) {
             spellProjectiles.splice(i, 1);
         }

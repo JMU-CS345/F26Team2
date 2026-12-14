@@ -1,7 +1,7 @@
 let strengthBonus = 0;
 let strengthEndTime = 0;
 
-// added the html for healOwnedText to fix the shop text error..
+// added the html for OwnedText to fix the shop text error..
 // hopefully..
 function useHealPotion() {
     if (healPotions > 0 && playerStats.hp <=90) {

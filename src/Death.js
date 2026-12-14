@@ -35,6 +35,7 @@ function setupDeath() {
         roomNumber = 0;
         bossActive = false;
         activeEnemies = [];
+        resetPotions();
         goTo("overworld");
     })
     // quit button

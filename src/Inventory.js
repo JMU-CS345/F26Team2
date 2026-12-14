@@ -162,3 +162,16 @@ function resetInventory() {
   updateWeaponButtons();
 }
 
+// resets player's potion inventory when pressing "continue"
+function resetPotions() {
+  healPotions = 0;
+  manaPotions = 0;
+  strengthPotions = 0;
+  potionOrder = [];
+
+  // resetting potion shop text
+  healOwnedText.html("OWNED: " + healPotions);
+  manaOwnedText.html("OWNED: " + manaPotions);
+  strengthOwnedText.html("OWNED: " + strengthPotions);
+}
+

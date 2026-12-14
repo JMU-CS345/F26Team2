@@ -49,6 +49,7 @@ function setupDeath() {
         roomNumber = 0;
         bossActive = false;
         activeEnemies = [];
+        resetInventory();
         goTo("start");
     })
 
